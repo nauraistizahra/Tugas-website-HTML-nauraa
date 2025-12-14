@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 1 - Biodata Dinamis Final</title>
+    <style>
+        /* --- 1. RESET & BASIC STYLE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        /* --- 2. KARTU BIODATA --- */
+        #kartu-biodata {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 380px;
+            max-width: 90%;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        #kartu-biodata:hover { transform: translateY(-5px); }
+
+        /* --- 3. WRAPPER KONTEN --- */
+        #konten-biodata {
+            transition: opacity 0.3s ease;
+            min-height: 240px; 
+        }
+
+        /* Pesan saat disembunyikan */
+        #pesan-sembunyi {
+            display: none;
+            color: #ff416c;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 80px 0;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- 4. FOTO PROFIL (FULL & PRESISI) --- */
+        #foto-profil {
+            width: 140px;
+            height: 140px;
+            
+            /* REVISI: Menggunakan 'cover' agar foto PENUH satu lingkaran */
+            /* Tidak akan ada putih-putih lagi */
+            object-fit: cover; 
+            
+            border-radius: 50%;
+            border: 4px solid #764ba2;
+            padding: 3px;
+            background-color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: src 0.3s ease;
+        }
+
+        /* --- 5. TYPOGRAPHY --- */
+        h2 { color: #2d3748; margin-bottom: 5px; font-size: 24px; }
+        p { color: #718096; margin: 5px 0; font-size: 15px; }
+        .label-text { font-weight: bold; color: #4a5568; }
+        hr { border: 0; height: 1px; background: #e2e8f0; margin: 20px 0; }
+
+        /* --- 6. CONTAINER TOMBOL --- */
+        .container-tombol {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* --- 7. STYLE TOMBOL --- */
+        button {
+            padding: 10px 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11);
+            color: white;
+            flex: 1 1 40%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+            filter: brightness(110%);
+        }
+
+        .btn-primary { background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); }
+        .btn-accent { background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%); }
+        .btn-danger { background: linear-gradient(to right, #ff416c, #ff4b2b); }
+        .btn-success { background: linear-gradient(to right, #11998e, #38ef7d); }
+
+    </style>
+</head>
+<body>
+
+    <div id="kartu-biodata">
+        
+        <div id="konten-biodata">
+            <img id="foto-profil" src="https://ui-avatars.com/api/?name=User&background=random&size=150" alt="Foto Profil">
+            
+            <div>
+                <h2 id="nama">Nama Mahasiswa</h2>
+                <hr>
+                <p><span class="label-text">NIM:</span> <span id="nim">12345678</span></p>
+                <p><span class="label-text">Prodi:</span> <span id="prodi">Teknik Informatika</span></p>
+            </div>
+        </div>
+
+        <div id="pesan-sembunyi">🔒 Data Disembunyikan</div>
+
+        <div class="container-tombol">
+            <button onclick="ubahNama()" class="btn-primary">Ubah Nama</button>
+            <button onclick="ubahProdi()" class="btn-primary">Ubah Prodi</button>
+            <button onclick="gantiFoto()" class="btn-accent">Ganti Foto</button>
+            <button onclick="sembunyikanBiodata()" class="btn-danger">Sembunyikan</button>
+            <button onclick="tampilkanBiodata()" class="btn-success">Tampilkan</button>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        function ubahNama() {
+            let namaBaru = prompt("Masukkan Nama Baru:", "Aditya Pratama");
+            if (namaBaru) document.getElementById("nama").innerHTML = namaBaru;
+        }
+
+        function ubahProdi() {
+            let prodiBaru = prompt("Masukkan Program Studi Baru:", "Sistem Informasi");
+            if (prodiBaru) document.getElementById("prodi").innerHTML = prodiBaru;
+        }
+
+        function gantiFoto() {
+            let foto = document.getElementById("foto-profil");
+            
+            // REVISI: Langsung set ke satu foto saja ('saya.jpg')
+            let targetFoto = "saya.jpg";
+            foto.setAttribute("src", targetFoto);
+
+            // Fitur Anti-Gagal (Cek Double Extension Otomatis)
+            foto.onerror = function() {
+                // Jika gagal baca 'saya.jpg', coba baca 'saya.jpg.jpg'
+                if (this.src.includes("jpg") && !this.src.includes(".jpg.jpg")) {
+                    this.src = targetFoto + ".jpg";
+                } else {
+                    alert("Foto tidak ditemukan! Pastikan file bernama 'saya.jpg' ada di folder yang sama.");
+                }
+            };
+        }
+
+        function sembunyikanBiodata() {
+            document.getElementById("konten-biodata").style.display = "none";
+            document.getElementById("pesan-sembunyi").style.display = "block";
+        }
+
+        function tampilkanBiodata() {
+            document.getElementById("konten-biodata").style.display = "block";
+            document.getElementById("pesan-sembunyi").style.display = "none";
+        }
+    </script>
+</body>
+</html>

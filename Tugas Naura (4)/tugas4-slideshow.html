@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 4 - Naw's Gallery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        /* --- Reset & Body --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* Background Gradasi Pink-Ungu Soft */
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- Kartu Container --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Judul "Naw's Gallery" --- */
+        h1.judul-keren {
+            font-family: 'Pacifico', cursive;
+            font-size: 38px;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #9b8bdb, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));
+        }
+
+        /* --- Area Slideshow --- */
+        .slideshow-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background-color: #eee; 
+            margin-bottom: 30px; /* Jarak ke tombol sedikit diperlebar karena caption hilang */
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        /* --- Tombol Navigasi --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 35px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .btn-prev {
+            background-color: #ff9a9e; /* Pink */
+        }
+        .btn-prev:hover { background-color: #ff8087; box-shadow: 0 6px 20px rgba(255, 154, 158, 0.4); }
+
+        .btn-next {
+            background-color: #9b8bdb; /* Ungu */
+        }
+        .btn-next:hover { background-color: #8876c9; box-shadow: 0 6px 20px rgba(155, 139, 219, 0.4); }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 class="judul-keren">✨ Naw's Gallery ✨</h1>
+
+        <div class="slideshow-wrapper">
+            <img src="nawraa.jpg" onerror="this.src='nawraa.jpg.jpg'" class="slide active" alt="Nawraa OOTD">
+            
+            <img src="slide2.jpg" onerror="this.src='slide2.jpg.jpg'" class="slide" alt="Mirror Selfie">
+            
+            <img src="slide3.jpg" onerror="this.src='slide3.jpg.jpg'" class="slide" alt="Late Night Snack">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-prev" id="prevBtn">❮ Prev</button>
+            <button class="btn-next" id="nextBtn">Next ❯</button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            
+            var slides = $('.slide');
+            var totalSlides = slides.length;
+            var index = 0; 
+            
+            // Setup awal slideshow
+            slides.hide();
+            slides.eq(0).show();
+
+            // Fungsi Tombol Next (Tanpa update judul lagi)
+            $('#nextBtn').click(function(){
+                slides.eq(index).stop(true, true).fadeOut(500);
+                index++;
+                if (index >= totalSlides) index = 0;
+                slides.eq(index).stop(true, true).fadeIn(500);
+            });
+
+            // Fungsi Tombol Prev (Tanpa update judul lagi)
+            $('#prevBtn').click(function(){
+                slides.eq(index).stop(true, true).fadeOut(500);
+                index--;
+                if (index < 0) index = totalSlides - 1;
+                slides.eq(index).stop(true, true).fadeIn(500);
+            });
+        });
+    </script>
+
+</body>
+</html>

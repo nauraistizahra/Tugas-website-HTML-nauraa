@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 5 - Ultimate Chaining</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <style>
+        /* --- 1. Reset & Animated Background --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            /* Background Bergerak (Complex Gradient) */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite; /* Animasi background berputar */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Keyframes untuk animasi background */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. Container Utama --- */
+        .wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: white;
+            font-weight: 700;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-weight: 300;
+            font-size: 16px;
+        }
+
+        /* --- 3. Tombol "Neon Glow" --- */
+        #btnTrigger {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: #fff;
+            padding: 16px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #btnTrigger:hover {
+            background: #fff;
+            color: #e73c7e; /* Warna teks berubah sesuai tema */
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); /* Efek Glowing */
+            transform: translateY(-3px);
+        }
+
+        /* --- 4. Notifikasi "Glassmorphism" (Elemen Tugas) --- */
+        /* Wajib display:none di awal agar bisa di-fadeIn */
+        #successAlert {
+            display: none; 
+            
+            position: fixed; /* Mengambang di atas */
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%); /* Posisi tengah akurat */
+            
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            
+            /* Efek Shadow & Glass */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-left: 8px solid #ddd; /* Warna border awal (abu) */
+            
+            z-index: 100;
+            text-align: left;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-box {
+            font-size: 28px;
+        }
+
+        .text-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        
+        .text-box span {
+            font-size: 14px;
+            color: #666;
+            font-weight: 300;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <h1>jQuery Method Chaining</h1>
+        <p>Klik tombol di bawah untuk melihat magic-nya ✨</p>
+        
+        <button id="btnTrigger">Launch Notification</button>
+    </div>
+
+    <div id="successAlert">
+        <div class="alert-content">
+            <div class="icon-box">🚀</div>
+            <div class="text-box">
+                <h3 id="alertTitle">Action Success!</h3>
+                <span>Data berhasil diproses ke server.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            
+            $("#btnTrigger").click(function(){
+                
+                // Reset kondisi awal dulu (supaya bisa diklik berkali-kali)
+                // Kita kembalikan border ke abu-abu & warna teks ke hitam
+                $("#successAlert").hide().css("border-left-color", "#ddd");
+                $("#alertTitle").css("color", "#333");
+
+                // --- INTI TUGAS 5: METHOD CHAINING ---
+                // Sesuai modul: Ubah CSS -> Muncul -> Delay -> Hilang
+                // Disini saya buat lebih kompleks: Mengubah warna Border DAN Teks Judul
+                
+                $("#successAlert")
+                    // 1. .css(): Ubah warna border kiri jadi Ungu/Pink Neon
+                    .css("border-left-color", "#e73c7e") 
+                    
+                    // 2. .fadeIn(): Muncul perlahan
+                    .fadeIn(800, function(){
+                        // Opsional: Callback function (bisa dikosongkan jika mau simple)
+                        // Mengubah warna teks judul menjadi Pink juga agar serasi
+                        $("#alertTitle").css("color", "#e73c7e");
+                    })
+                    
+                    // 3. .slideDown(): Efek meluncur (memperbesar area)
+                    .slideDown(600)
+                    
+                    // 4. .delay(): Tunggu 3 detik sesuai modul
+                    .delay(3000)
+                    
+                    // 5. .slideUp(): Meluncur ke atas (menutup)
+                    .slideUp(600)
+                    
+                    // 6. .fadeOut(): Hilang total
+                    .fadeOut(800);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

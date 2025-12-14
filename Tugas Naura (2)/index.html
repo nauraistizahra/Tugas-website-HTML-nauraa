@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. Reset Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- 2. Background Aesthetic --- */
+        body {
+            /* Gradasi "Warm & Soft" (Pink ke Ungu Muda) */
+            background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+        }
+
+        /* --- 3. Container Glassmorphism --- */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #5c5c5c;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- 4. Input & Button Styles --- */
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 14px 18px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            outline: none;
+            background-color: #fcfcfc;
+            transition: all 0.3s;
+            color: #666;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #fbc2eb;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(251, 194, 235, 0.2);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Tombol Tambah */
+        .btn-add {
+            background-color: #9b8bdb; 
+            box-shadow: 0 4px 15px rgba(155, 139, 219, 0.3);
+        }
+        .btn-add:hover {
+            background-color: #8a7acf;
+        }
+
+        /* Tombol Hapus */
+        .btn-delete {
+            width: 100%;
+            margin-top: 25px;
+            background-color: #ff9a9e;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+        }
+        .btn-delete:hover {
+            background-color: #ff858a;
+        }
+
+        /* --- 5. List Styles --- */
+        ul {
+            list-style: none;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        li {
+            background: #fff;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative; /* Untuk animasi */
+            animation: fadeIn 0.4s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        li.checked {
+            background-color: #f8f9fa;
+            color: #b0b0b0;
+            text-decoration: line-through;
+            border-color: transparent;
+        }
+
+        /* Ikon Centang (Checkmark) menggunakan CSS murni */
+        li.checked::after {
+            content: '✔';
+            position: absolute;
+            right: 20px;
+            color: #9b8bdb;
+            font-size: 16px;
+        }
+
+        /* Custom Scrollbar */
+        ul::-webkit-scrollbar {
+            width: 5px;
+        }
+        ul::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ul::-webkit-scrollbar-thumb {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+        ul::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>✨ To-Do List</h2>
+
+        <div class="input-group">
+            <input type="text" id="inputTugas" placeholder="Add your task...">
+            <button class="btn-add" onclick="tambahTugas()">Add</button>
+        </div>
+
+        <ul id="daftarTugas">
+            </ul>
+
+        <button class="btn-delete" onclick="hapusTerakhir()">Hapus Terakhir</button>
+    </div>
+
+    <script>
+        const inputField = document.getElementById('inputTugas');
+        const listContainer = document.getElementById('daftarTugas');
+
+        // Fitur Enter Key agar lebih cepat input
+        inputField.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                tambahTugas();
+            }
+        });
+
+        function tambahTugas() {
+            const textTugas = inputField.value.trim(); // .trim() menghapus spasi kosong di awal/akhir
+
+            if (textTugas === "") {
+                // Efek getar/merah jika kosong
+                inputField.style.border = "2px solid #ff9a9e";
+                inputField.placeholder = "Isi dulu tugasnya!";
+                setTimeout(() => {
+                    inputField.style.border = "2px solid #eee";
+                    inputField.placeholder = "Add your task...";
+                }, 1000);
+                return;
+            }
+
+            const itemBaru = document.createElement('li');
+            itemBaru.textContent = textTugas;
+
+            // Fitur Klik untuk mencoret (toggle class 'checked')
+            itemBaru.addEventListener('click', function() {
+                itemBaru.classList.toggle('checked');
+            });
+
+            listContainer.appendChild(itemBaru);
+            inputField.value = "";
+            inputField.focus();
+        }
+
+        function hapusTerakhir() {
+            const lastItem = listContainer.lastElementChild;
+            
+            if (lastItem) {
+                // Animasi fading out sebelum dihapus
+                lastItem.style.transition = "all 0.3s ease";
+                lastItem.style.opacity = '0';
+                lastItem.style.transform = 'scale(0.9)';
+                
+                // Hapus elemen setelah animasi selesai
+                setTimeout(() => {
+                    if (listContainer.contains(lastItem)) {
+                        listContainer.removeChild(lastItem);
+                    }
+                }, 300);
+            }
+        }
+    </script>
+
+</body>
+</html>

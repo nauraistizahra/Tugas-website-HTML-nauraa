@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 3 - jQuery FAQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* --- Style Dasar (CSS) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Background gradasi senada dengan Tugas 2 */
+            background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        /* Style untuk Item FAQ */
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Style Pertanyaan */
+        .pertanyaan {
+            font-weight: 600;
+            cursor: pointer; /* Menunjukkan bisa diklik */
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 10px;
+            transition: 0.3s; /* Animasi transisi warna */
+            color: #333; /* Warna Normal */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Style Jawaban */
+        .jawaban {
+            display: none; /* Disembunyikan di awal */
+            padding: 15px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Ikon panah kecil (opsional) */
+        .icon {
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>❓ Frequent Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="pertanyaan">Apa itu jQuery? <span class="icon">▼</span></div>
+            <div class="jawaban">
+                jQuery adalah pustaka JavaScript yang cepat, kecil, dan kaya fitur yang memudahkan penulisan skrip HTML sisi klien.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="pertanyaan">Bagaimana cara kerja .toggle()? <span class="icon">▼</span></div>
+            <div class="jawaban">
+                Method .toggle() digunakan untuk mengubah visibilitas elemen. Jika elemen terlihat, ia akan disembunyikan, dan sebaliknya.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="pertanyaan">Apa fungsi dari selector $(this)? <span class="icon">▼</span></div>
+            <div class="jawaban">
+                $(this) merujuk pada elemen HTML spesifik yang sedang berinteraksi (misalnya diklik atau di-hover) pada saat itu.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="pertanyaan">Apakah jQuery masih relevan? <span class="icon">▼</span></div>
+            <div class="jawaban">
+                Meskipun framework modern seperti React populer, jQuery masih banyak digunakan untuk proyek sederhana dan manipulasi DOM cepat.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="pertanyaan">Bagaimana cara mengubah warna saat hover? <span class="icon">▼</span></div>
+            <div class="jawaban">
+                Kita bisa menggunakan event .hover() untuk mendeteksi mouse masuk (mouseenter) dan mouse keluar (mouseleave), lalu mengubah CSS-nya.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            
+            // 1. Event CLICK: Tampilkan/Sembunyikan Jawaban
+            // Sesuai ketentuan: Gunakan .click() dan .toggle()
+            $(".pertanyaan").click(function(){
+                // Mencari elemen '.jawaban' tepat setelah pertanyaan yang diklik
+                $(this).next(".jawaban").toggle(); 
+            });
+
+            // 2. Event HOVER: Ubah Warna Biru
+            // Sesuai ketentuan: Gunakan .hover(), warna biru saat masuk, normal saat keluar
+            $(".pertanyaan").hover(
+                function() {
+                    // Mouse Masuk (Enter)
+                    $(this).css("color", "blue");         // Ubah teks jadi biru
+                    $(this).css("background-color", "#e3f2fd"); // (Opsional) Latar biru muda biar cantik
+                }, 
+                function() {
+                    // Mouse Keluar (Leave)
+                    $(this).css("color", "#333");         // Kembali ke warna normal (hitam/abu tua)
+                    $(this).css("background-color", "#fff"); // Kembali ke latar putih
+                }
+            );
+
+        });
+    </script>
+
+</body>
+</html>
